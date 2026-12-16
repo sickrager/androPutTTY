@@ -55,8 +55,7 @@ extern const bool buildinfo_gtk_relevant;
 
 char *buildinfo_gtk_version(void);
 
-s
-truct Filename {
+struct Filename {
     char *path;
 };
 FILE *f_open(const struct Filename *, char const *, bool);
@@ -120,8 +119,7 @@ unsigned long getticks(void);
 #define CLIPNAME_EXPLICIT "System clipboard"
 #define CLIPNAME_EXPLICIT_OBJECT "system clipboard"
 /* These defaults are the ones that more or less comply with the OS X
- * Human Interface Guidelines, i.e. copy/paste to the system cl
-ipboard
+ * Human Interface Guidelines, i.e. copy/paste to the system clipboard
  * is _not_ implicit but requires a specific UI action. This is at
  * odds with all other PuTTY front ends' defaults, but on OS X there
  * is no multi-decade precedent for PuTTY working the other way. */
@@ -173,8 +171,7 @@ const struct BackendVtable *select_backend(Conf *conf);
 /* Defined in gtk-common.c */
 void gtkcomm_setup(void);
 
-/* Used to pa
-ss application-menu operations from
+/* Used to pass application-menu operations from
  * main-gtk-application.c to window.c */
 enum MenuAction {
     MA_COPY, MA_PASTE, MA_COPY_ALL, MA_DUPLICATE_SESSION,
@@ -226,8 +223,7 @@ void about_box(void *window);
 typedef struct eventlog_stuff eventlog_stuff;
 eventlog_stuff *eventlogstuff_new(void);
 void eventlogstuff_free(eventlog_stuff *);
-void showeventlog(eventlog_stuff *es
-tuff, void *parentwin);
+void showeventlog(eventlog_stuff *estuff, void *parentwin);
 void logevent_dlg(eventlog_stuff *estuff, const char *string);
 int gtkdlg_askappend(Seat *seat, Filename *filename,
                      void (*callback)(void *ctx, int result), void *ctx);
@@ -272,8 +268,7 @@ void provide_xrm_string(const char *string, const char *progname);
 
 /* Function that main-gtk-*.c needs from {pterm,putty}.c. Does
  * early process setup that varies between applications (e.g.
- * pty_pre_init or sk_init), and is passed a bool
-ean by the caller
+ * pty_pre_init or sk_init), and is passed a boolean by the caller
  * indicating whether this is an OS X style multi-session monolithic
  * process or an ordinary Unix one-shot. */
 void setup(bool single_session_in_this_process);
@@ -321,8 +316,7 @@ enum { SELECT_R = 1, SELECT_W = 2, SELECT_X = 4 };
 void select_result(int fd, int event);
 int first_fd(int *state, int *rwx);
 int next_fd(int *state, int *rwx);
-/* The following are expected to be p
-rovided _to_ uxsel.c by the frontend */
+/* The following are expected to be provided _to_ uxsel.c by the frontend */
 uxsel_id *uxsel_input_add(int fd, int rwx);  /* returns an id */
 void uxsel_input_remove(uxsel_id *id);
 
@@ -382,8 +376,7 @@ Socket *new_unix_listener(SockAddr *listenaddr, Plug *plug);
  * macro, which also handles maxfd.
  */
 #define FD_SET_MAX(fd, max, set) do { \
-    FD_SET(f
-d, &set); \
+    FD_SET(fd, &set); \
     if (max < fd + 1) max = fd + 1; \
 } while (0)
 
@@ -439,8 +432,7 @@ extern char **pty_argv;
 /*
  * askpass.c.
  */
-char *gtk_askpass_main(co
-nst char *display, const char *wintitle,
+char *gtk_askpass_main(const char *display, const char *wintitle,
                        const char *prompt, bool *success);
 
 /*
@@ -499,8 +491,7 @@ void cli_main_loop(cliloop_pw_setup_t pw_setup,
 
 bool cliloop_no_pw_setup(void *ctx, pollwrapper *pw);
 void cliloop_no_pw_check(void *ctx, pollwrapper *pw);
-bool cliloop_always_continue(void *ctx, bool,
- bool);
+bool cliloop_always_continue(void *ctx, bool, bool);
 
 /* network.c: network error reporting helper taking an OS error code */
 void plug_closing_errno(Plug *plug, int error);
