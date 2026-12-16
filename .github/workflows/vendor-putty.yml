@@ -1,0 +1,50 @@
+name: Vendor PuTTY upstream
+
+# Etappe 0: copies the current PuTTY upstream sources into
+# app/src/main/cpp/putty/ as a vendored snapshot and commits them.
+# Re-run by pushing any change to this workflow file
+# (paths filter) or via workflow_dispatch.
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/vendor-putty.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout androPutTTY
+        uses: actions/checkout@v7
+
+      - name: Clone PuTTY upstream
+        run: git clone --depth 1 https://git.tartarus.org/simon/putty.git /tmp/putty
+
+      - name: Record upstream version
+        run: cd /tmp/putty && git log -1 --format='commit %H, date %cs' > UPSTREAM_VERSION.txt
+
+      - name: Vendor sources
+        run: |
+          mkdir -p app/src/main/cpp/putty
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude 'testdata/' \
+            --exclude 'icons/' \
+            /tmp/putty/ app/src/main/cpp/putty/
+          cp /tmp/putty/UPSTREAM_VERSION.txt app/src/main/cpp/putty/UPSTREAM_VERSION.txt
+
+      - name: Commit vendored sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/cpp/putty
+          if git diff --cached --quiet; then
+            echo "No changes to vendor"
+          else
+            git commit -m "Vendor PuTTY upstream sources ($(head -n1 app/src/main/cpp/putty/UPSTREAM_VERSION.txt))"
+            git push
+          fi
