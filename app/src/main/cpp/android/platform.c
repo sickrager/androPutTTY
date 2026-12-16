@@ -4,6 +4,7 @@
  *
  * modalfatalbox: on desktop PuTTY this opens a fatal error dialog.
  * The headless Android core has no dialog; log to logcat and abort.
+ * Signature follows the declaration in putty.h (NORETURN, const char *).
  */
 #include <stdarg.h>
 #include <stdio.h>
@@ -11,9 +12,11 @@
 
 #include <android/log.h>
 
+#include "putty.h"
+
 #define LOG_TAG "androPutTY-core"
 
-void modalfatalbox(char *fmt, ...)
+void modalfatalbox(const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
