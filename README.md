@@ -2,6 +2,10 @@
 
 Android Port of PuTTY.
 
+> **Hobby project - read this first.**
+> androPutTTY is a private **hobby project**. Development is **slow and part-time** (a few hours per week at most), releases are irregular, and there is **no roadmap, no support, and no guaranteed maintenance**.
+> The software is provided **"as is", without warranty of any kind**, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. Use it entirely at your own risk, especially for security-relevant tasks such as SSH connections. Do not rely on this project for production or business-critical use.
+
 ## Vision
 
 An Android port of [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/), the well-known SSH and Telnet client by Simon Tatham, targeting Android 17 and later.
@@ -30,6 +34,6 @@ Project is in the planning phase. Next steps:
 
 ## License
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**; see LICENSE for the full text.
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**; see LICENSE for the full text. Sections 15, 16 and 17 of the license additionally govern the disclaimer of warranty and liability in legally binding form.
 
 The vendored PuTTY upstream code remains under its original MIT-style license. Its copyright and license notices are retained in the respective source directories, and those portions remain MIT-licensed while all original contributions to this project fall under AGPL-3.0.
