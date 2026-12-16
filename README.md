@@ -30,4 +30,6 @@ Project is in the planning phase. Next steps:
 
 ## License
 
-PuTTY is distributed under the MIT License; see LICENSE for details.
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**; see LICENSE for the full text.
+
+The vendored PuTTY upstream code remains under its original MIT-style license. Its copyright and license notices are retained in the respective source directories, and those portions remain MIT-licensed while all original contributions to this project fall under AGPL-3.0.
