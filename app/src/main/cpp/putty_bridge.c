@@ -1,15 +1,28 @@
 /*
- * JNI bridge stub for the androPutTTY native core.
+ * JNI bridge between Kotlin and the native PuTTY core (C).
  *
- * Placeholder until the upstream PuTTY sources are vendored in.
- * Returns a fixed version marker so the Kotlin side can verify
- * that the native library loads and binds correctly.
+ * coreVersion: placeholder until the upstream version metadata is wired up.
+ * wcMatch: first real upstream function (utils/wildcard.c).
  */
 #include <jni.h>
 #include <string.h>
 
+#include "putty.h"
+
 JNIEXPORT jstring JNICALL
 Java_at_freitag_androputty_PuTTYBridge_coreVersion(JNIEnv *env, jobject thiz) {
     (void)thiz;
-    return (*env)->NewStringUTF(env, "stub-0.1.0");
+    return (*env)->NewStringUTF(env, "stub-0.0.1");
+}
+
+JNIEXPORT jboolean JNICALL
+Java_at_freitag_androputty_PuTTYBridge_wcMatch(JNIEnv *env, jobject thiz,
+                                               jstring jpattern, jstring jtext) {
+    (void)thiz;
+    const char *pattern = (*env)->GetStringUTFChars(env, jpattern, NULL);
+    const char *text = (*env)->GetStringUTFChars(env, jtext, NULL);
+    jboolean result = wc_match(pattern, text) ? JNI_TRUE : JNI_FALSE;
+    (*env)->ReleaseStringUTFChars(env, jpattern, pattern);
+    (*env)->ReleaseStringUTFChars(env, jtext, text);
+    return result;
 }

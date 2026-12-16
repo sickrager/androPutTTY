@@ -14,4 +14,11 @@ object PuTTYBridge {
 
     /** Returns the version string of the compiled PuTTY core. */
     external fun coreVersion(): String
+
+    /**
+     * First real upstream function: wildcard match (utils/wildcard.c).
+     * Syntax: * and ? placeholders, [abc]/[a-f] character classes,
+     * backslash escapes.
+     */
+    external fun wcMatch(pattern: String, text: String): Boolean
 }
