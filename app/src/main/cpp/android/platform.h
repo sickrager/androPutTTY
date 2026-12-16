@@ -168,6 +168,7 @@ GtkWidget *make_gtk_toplevel_window(GtkFrontend *frontend);
 
 const struct BackendVtable *select_backend(Conf *conf);
 
+
 /* Defined in gtk-common.c */
 void gtkcomm_setup(void);
 
@@ -491,7 +492,8 @@ void cli_main_loop(cliloop_pw_setup_t pw_setup,
 
 bool cliloop_no_pw_setup(void *ctx, pollwrapper *pw);
 void cliloop_no_pw_check(void *ctx, pollwrapper *pw);
-bool cliloop_always_continue(void *ctx, bool, bool);
+bool cliloop_always_continue(void *ctx, bool,
+ bool);
 
 /* network.c: network error reporting helper taking an OS error code */
 void plug_closing_errno(Plug *plug, int error);
