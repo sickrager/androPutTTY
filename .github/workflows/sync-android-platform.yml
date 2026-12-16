@@ -1,7 +1,7 @@
 name: Sync Android platform layer
 
 # Derives app/src/main/cpp/android/platform.h from the vendored, clean
-# upstream file unix/platform.h (byte-identical copy + small sed edits).
+# upstream file unix/platform.h (byte-identical copy + sed edits).
 # Large C files must not be transported through the API connector
 # (a previous push was corrupted); CI is the reliable path.
 # Re-run by pushing a change to this file or via workflow_dispatch.
@@ -28,6 +28,10 @@ jobs:
           sed -e 's/PUTTY_UNIX_PLATFORM_H/PUTTY_ANDROID_PLATFORM_H/g' \
               -e 's|unix/platform.h: Unix-specific inter-module stuff.|android/platform.h: Android-specific inter-module stuff, derived from the Unix platform layer (POSIX-compatible).|' \
               app/src/main/cpp/putty/unix/platform.h > app/src/main/cpp/android/platform.h
+          # androPutTY addition: headless fatal-box seam prototype
+          # (implemented in android/platform.c; upstream expects front
+          # ends to provide modalfatalbox without a shared prototype).
+          printf '\nvoid modalfatalbox(char *fmt, ...);\n' >> app/src/main/cpp/android/platform.h
 
       - name: Commit synced platform header
         run: |
