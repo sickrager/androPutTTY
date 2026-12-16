@@ -10,6 +10,13 @@ Android Port of PuTTY.
 
 An Android port of [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/), the well-known SSH and Telnet client by Simon Tatham, targeting Android 17 and later.
 
+## Versioning
+
+The project follows a custom versioning policy (see docs/versioning.md):
+v0.0.x while building toward the first working SSH app (incrementing by +1 per
+successful change), v0.1.0 when the GUI covers the C core and PuTTY for Android
+is built, v1.0.0 when no C code remains.
+
 ## Technology Principles
 
 - **Kotlin first**: as much of the project as possible is written in Kotlin (app logic, UI, session management, configuration, build orchestration).
