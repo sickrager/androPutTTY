@@ -18,9 +18,11 @@ string(REGEX MATCH "commit ([0-9a-f]+)" UPSTREAM_MATCH "${UPSTREAM_VERSION_RAW}"
 set(UPSTREAM_COMMIT "${CMAKE_MATCH_1}")
 string(SUBSTRING "${UPSTREAM_COMMIT}" 0 12 UPSTREAM_COMMIT_SHORT)
 
-# Upstream modules compiled so far: version, memory, tree234,
-# decode_utf8, BinarySource/marshal, out_of_memory, smemclr
-# (all closing the link) + the wildcard matcher.
+# Upstream modules compiled so far (link closure verified):
+# utils: version, memory, tree234, decode_utf8, wildcard,
+#        out_of_memory, smemclr, marshal, strbuf, dupprintf,
+#        burnstr, bufchain
+# eventloop: callback.c (bufchain needs queue_idempotent_callback)
 add_library(putty_core SHARED
     putty_bridge.c
     ${PUTTY_DIR}/utils/version.c
@@ -31,6 +33,11 @@ add_library(putty_core SHARED
     ${PUTTY_DIR}/utils/out_of_memory.c
     ${PUTTY_DIR}/utils/smemclr.c
     ${PUTTY_DIR}/utils/marshal.c
+    ${PUTTY_DIR}/utils/strbuf.c
+    ${PUTTY_DIR}/utils/dupprintf.c
+    ${PUTTY_DIR}/utils/burnstr.c
+    ${PUTTY_DIR}/utils/bufchain.c
+    ${PUTTY_DIR}/callback.c
 )
 
 target_include_directories(putty_core PRIVATE
