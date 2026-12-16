@@ -26,10 +26,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppShell() {
     val wcSelftest = PuTTYBridge.wcMatch("*.txt", "test.txt")
+    val utilsSelftest = PuTTYBridge.utilsSelftest()
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Text(
             text = "androPutTTY\nPuTTY core: " + PuTTYBridge.coreVersion() +
-                "\nUpstream wildcard selftest: " + (if (wcSelftest) "passed" else "FAILED"),
+                "\nUpstream wildcard selftest: " + (if (wcSelftest) "passed" else "FAILED") +
+                "\nUpstream utils selftest: " + (if (utilsSelftest) "passed" else "FAILED"),
             modifier = Modifier.padding(innerPadding)
         )
     }

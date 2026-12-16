@@ -3,18 +3,43 @@ project(androPutTTY LANGUAGES C CXX)
 
 set(PUTTY_DIR ${CMAKE_CURRENT_SOURCE_DIR}/putty)
 
-# First real upstream module: the wildcard matcher (self-contained).
+# Upstream release number from the vendored LATEST.VER, turned into a
+# generated version.h (upstream's version.c reads TEXTVER/SSHVER from it).
+file(READ ${PUTTY_DIR}/LATEST.VER LATEST_VER_RAW)
+string(STRIP "${LATEST_VER_RAW}" LATEST_VER)
+set(GEN_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/android/version.h.in
+    ${GEN_DIR}/version.h @ONLY)
+
+# Upstream commit of the vendored snapshot, for the core version display.
+file(READ ${PUTTY_DIR}/UPSTREAM_VERSION.txt UPSTREAM_VERSION_RAW)
+string(REGEX MATCH "commit ([0-9a-f]+)" UPSTREAM_MATCH "${UPSTREAM_VERSION_RAW}")
+set(UPSTREAM_COMMIT "${CMAKE_MATCH_1}")
+string(SUBSTRING "${UPSTREAM_COMMIT}" 0 12 UPSTREAM_COMMIT_SHORT)
+
+# Upstream modules compiled so far: version, memory, tree234,
+# decode_utf8 (all self-contained) + the wildcard matcher.
 add_library(putty_core SHARED
     putty_bridge.c
+    ${PUTTY_DIR}/utils/version.c
+    ${PUTTY_DIR}/utils/memory.c
+    ${PUTTY_DIR}/utils/tree234.c
+    ${PUTTY_DIR}/utils/decode_utf8.c
     ${PUTTY_DIR}/utils/wildcard.c
 )
 
 target_include_directories(putty_core PRIVATE
+    ${GEN_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/android
     ${PUTTY_DIR}
     ${PUTTY_DIR}/utils
     ${PUTTY_DIR}/charset
+)
+
+target_compile_definitions(putty_core PRIVATE
+    PUTTY_UPSTREAM_COMMIT="${UPSTREAM_COMMIT_SHORT}"
 )
 
 target_link_libraries(putty_core
