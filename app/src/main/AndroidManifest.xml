@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <application
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="androPutTTY"
         android:supportsRtl="true"
         android:theme="@style/Theme.AndroPutTTY">

@@ -5,16 +5,35 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+/*
+ * Stable signing: without a fixed keystore every CI run would sign with
+ * a fresh debug key, so in-place updates would fail (uninstall needed).
+ * The keystore is generated once by .github/workflows/generate-signing.yml.
+ * Until it exists (first run), the default debug signing is used.
+ */
+val stableKeystore = file("androputty.keystore")
+
 android {
     namespace = "at.freitag.androputty"
     compileSdk = 37
+
+    if (stableKeystore.exists()) {
+        signingConfigs {
+            create("stable") {
+                storeFile = stableKeystore
+                storePassword = "androputty"
+                keyAlias = "androputty"
+                keyPassword = "androputty"
+            }
+        }
+    }
 
     defaultConfig {
         applicationId = "at.freitag.androputty"
         minSdk = 37
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.0.3"
+        versionCode = 4
+        versionName = "0.0.4"
 
         externalNativeBuild {
             cmake {
@@ -24,6 +43,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (stableKeystore.exists()) {
+                signingConfig = signingConfigs.getByName("stable")
+            }
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -31,6 +55,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (stableKeystore.exists()) {
+                signingConfig = signingConfigs.getByName("stable")
+            }
         }
     }
 
