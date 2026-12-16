@@ -503,3 +503,5 @@ CmdlineArgList *cmdline_arg_list_from_argv(int argc, char **argv);
 char **cmdline_arg_remainder(CmdlineArg *argp);
 
 #endif /* PUTTY_ANDROID_PLATFORM_H */
+
+void modalfatalbox(char *fmt, ...);
