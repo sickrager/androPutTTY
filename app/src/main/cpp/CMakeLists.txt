@@ -11,6 +11,7 @@ add_library(putty_core SHARED
 
 target_include_directories(putty_core PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/android
     ${PUTTY_DIR}
     ${PUTTY_DIR}/utils
     ${PUTTY_DIR}/charset
