@@ -23,8 +23,10 @@ string(SUBSTRING "${UPSTREAM_COMMIT}" 0 12 UPSTREAM_COMMIT_SHORT)
 #        out_of_memory, smemclr, marshal, strbuf, dupprintf,
 #        burnstr, bufchain
 # eventloop: callback.c (bufchain needs queue_idempotent_callback)
+# platform: android/platform.c (modalfatalbox seam)
 add_library(putty_core SHARED
     putty_bridge.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/android/platform.c
     ${PUTTY_DIR}/utils/version.c
     ${PUTTY_DIR}/utils/memory.c
     ${PUTTY_DIR}/utils/tree234.c
