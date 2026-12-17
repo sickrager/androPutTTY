@@ -39,6 +39,9 @@ Project is in the planning phase. Next steps:
 3. Get plink and puttygen building against bionic libc
 4. Package initial test builds (APK or Termux-compatible binaries)
 
+## More Status
+1. Pausing, because of some secondary rate limit of Github. Wont allow my Mistral to interact at the moment. Specially only this repo's chat.
+
 ## License
 
 This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**; see LICENSE for the full text. Sections 15, 16 and 17 of the license additionally govern the disclaimer of warranty and liability in legally binding form.
