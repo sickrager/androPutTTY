@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include <time.h>
 #include <android/log.h>
 
 #include "putty.h"
@@ -29,4 +30,16 @@ void modalfatalbox(const char *fmt, ...)
     va_end(ap);
 
     abort();
+}
+unsigned long getticks(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (unsigned long)((unsigned long long)ts.tv_sec * 1000 +
+                           ts.tv_nsec / 1000000);
+}
+
+void timer_change_notify(unsigned long next)
+{
+    (void)next;
 }
