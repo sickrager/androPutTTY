@@ -40,6 +40,7 @@ add_library(putty_core SHARED
     ${PUTTY_DIR}/utils/burnstr.c
     ${PUTTY_DIR}/utils/bufchain.c
     ${PUTTY_DIR}/callback.c
+    ${PUTTY_DIR}/timing.c
 )
 
 target_include_directories(putty_core PRIVATE
