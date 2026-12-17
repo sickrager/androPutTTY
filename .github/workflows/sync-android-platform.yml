@@ -38,5 +38,15 @@ jobs:
             echo "No changes"
           else
             git commit -m "Regenerate android/platform.h from clean unix/platform.h via CI"
-            git push
+            # Other CI jobs (e.g. signing keystore) push to main concurrently;
+            # rebase our commit on the updated remote head and retry on races.
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then
+                exit 0
+              fi
+              echo "Push race detected (attempt $i), retrying after rebase"
+              sleep 5
+            done
+            echo "Failed to push after 3 attempts" >&2
+            exit 1
           fi
